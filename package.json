@@ -1,0 +1,44 @@
+{
+  "name": "basecamp-qa",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "count": "tsx --env-file=.env.local scripts/count.ts",
+    "chroma": "chroma run --path ./chroma-data --port 8000",
+    "verify": "tsx --env-file=.env.local scripts/verify.ts",
+    "ingest": "tsx --env-file=.env.local scripts/build-index.ts",
+    "test:retrieval": "tsx --env-file=.env.local scripts/test-retrieval.ts",
+    "seed-resolutions": "tsx --env-file=.env.local scripts/seed-resolutions.ts",
+    "reembed-pending": "tsx --env-file=.env.local scripts/reembed-pending.ts",
+    "fetch-corpus": "tsx scripts/fetch-stripe-docs.ts",
+    "eval": "tsx --env-file=.env.local --conditions=react-server scripts/eval.ts"
+  },
+  "dependencies": {
+    "@chroma-core/openai": "^0.1.10",
+    "@types/better-sqlite3": "^7.6.13",
+    "better-sqlite3": "^12.10.0",
+    "chromadb": "^3.4.3",
+    "js-yaml": "^4.1.1",
+    "next": "16.2.6",
+    "openai": "^6.37.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "tailwindcss": "^4",
+    "tsx": "^4.21.0",
+    "typescript": "^5"
+  }
+}

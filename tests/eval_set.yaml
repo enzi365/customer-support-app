@@ -1,0 +1,271 @@
+# Eval set for the Stripe Webhooks support copilot.
+# Schema (per question):
+#   id, question, category, expected_refusal,
+#   expected_keywords (omit for refusals),
+#   expected_sources  (omit for refusals),
+#   min_keywords_matched (default 2)
+#
+# Categories: standard | resolution | refusal | hybrid
+# Sources are filenames inside corpus/ or corpus/resolutions/.
+
+- id: Q01
+  question: "How do I verify that an incoming webhook actually came from Stripe? I'm using the Node library."
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - constructEvent
+    - Stripe-Signature
+    - endpoint secret
+    - raw body
+  expected_sources:
+    - webhooks.md
+    - webhooks-signature.md
+    - webhooks-quickstart.md
+  min_keywords_matched: 2
+
+- id: Q02
+  question: "If my webhook endpoint is down, how long will Stripe keep retrying delivery, and how are the retries spaced out?"
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - three days
+    - exponential backoff
+    - automatic retries
+    - live mode
+  expected_sources:
+    - webhooks.md
+  min_keywords_matched: 2
+
+- id: Q03
+  question: "What's actually inside the Stripe-Signature header? I see something like t= and v1= but I'm not sure what each part means."
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - timestamp
+    - v1
+    - HMAC
+    - SHA-256
+    - signature scheme
+  expected_sources:
+    - webhooks.md
+    - webhooks-signature.md
+  min_keywords_matched: 2
+
+- id: Q04
+  question: "How does Stripe protect webhooks against replay attacks, and what timestamp tolerance do the official libraries use by default?"
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - replay attack
+    - timestamp
+    - 5 minutes
+    - tolerance
+    - NTP
+  expected_sources:
+    - webhooks.md
+  min_keywords_matched: 2
+
+- id: Q05
+  question: "What's the easiest way to test my webhook handler locally before I deploy it?"
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - stripe listen
+    - forward-to
+    - Stripe CLI
+    - localhost
+    - stripe trigger
+  expected_sources:
+    - webhooks.md
+    - webhooks-quickstart.md
+  min_keywords_matched: 2
+
+- id: Q06
+  question: "Does Stripe guarantee that webhook events arrive in the order they happened? I'm seeing invoice.paid show up before customer.subscription.updated sometimes."
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - not guaranteed
+    - ordering
+    - retrieve
+    - API
+    - out of order
+  expected_sources:
+    - webhooks.md
+  min_keywords_matched: 2
+
+- id: Q07
+  question: "What are the requirements for my webhook endpoint URL? Does it need HTTPS, and what TLS version does Stripe require?"
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - HTTPS
+    - TLS
+    - v1.2
+    - live mode
+    - publicly accessible
+  expected_sources:
+    - webhooks.md
+  min_keywords_matched: 2
+
+- id: Q08
+  question: "How many webhook endpoints can I register on a single Stripe account?"
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - 16
+    - event destinations
+    - register
+    - per account
+  expected_sources:
+    - webhooks.md
+    - event-destinations.md
+  min_keywords_matched: 2
+
+- id: Q09
+  question: "What's the difference between thin events and snapshot events, and when would I choose one over the other?"
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - thin events
+    - snapshot events
+    - lightweight
+    - fetchRelatedObject
+    - versioning
+  expected_sources:
+    - event-destinations.md
+  min_keywords_matched: 2
+
+- id: Q10
+  question: "How long does Stripe keep event history? I want to know how far back I can fetch or replay events."
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - 13 months
+    - 30 days
+    - retention
+    - resend
+    - full payload
+  expected_sources:
+    - event-destinations.md
+    - webhooks.md
+  min_keywords_matched: 2
+
+- id: Q11
+  question: "I have a Connect platform. What's the difference between a webhook scoped to 'Your account' and one scoped to 'Connected accounts'?"
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - Your account
+    - Connected accounts
+    - connect parameter
+    - scope
+    - direct charges
+  expected_sources:
+    - connect-webhooks.md
+  min_keywords_matched: 2
+
+- id: Q12
+  question: "I'm using Stripe Climate to purchase carbon removal. Which webhook events will I get about my Frontier order, and what does each one mean?"
+  category: standard
+  expected_refusal: false
+  expected_keywords:
+    - climate.order.delivered
+    - climate.order.delayed
+    - climate.order.canceled
+    - Frontier
+    - product_substituted
+  expected_sources:
+    - climate-orders-webhooks.md
+  min_keywords_matched: 2
+
+- id: Q13
+  question: "We're getting intermittent signature verification failures — some events verify just fine but others fail with 'No signatures found matching the expected signature for payload'. Same code, same secret. What's going on?"
+  category: resolution
+  expected_refusal: false
+  expected_keywords:
+    - raw body
+    - body parser
+    - Express
+    - middleware
+    - intermittent
+  expected_sources:
+    - res-001-signature-body-parser.md
+  min_keywords_matched: 2
+
+- id: Q14
+  question: "How do I actually implement idempotency in my webhook handler so the same event doesn't get processed twice? Looking for a concrete pattern, not just the concept."
+  category: resolution
+  expected_refusal: false
+  expected_keywords:
+    - event.id
+    - UNIQUE constraint
+    - processed_events
+    - deduplication
+    - database
+  expected_sources:
+    - res-009-idempotency-keys.md
+  min_keywords_matched: 2
+
+- id: Q15
+  question: "We have one webhook endpoint handling all our event types and it falls over during traffic spikes. How should we restructure things to handle higher event volume?"
+  category: resolution
+  expected_refusal: false
+  expected_keywords:
+    - split endpoints
+    - filter event types
+    - queue
+    - scale
+    - durable
+  expected_sources:
+    - res-008-scaling-handler.md
+  min_keywords_matched: 2
+
+- id: Q16
+  question: "How do I configure my Stripe Tax integration to receive a webhook when a sale crosses the threshold for a new tax jurisdiction so I can register there?"
+  category: refusal
+  expected_refusal: true
+
+- id: Q17
+  question: "What's the recommended way to handle Stripe Radar review events (review.opened, review.closed) in my application — what webhook payload do I get and what should my handler do?"
+  category: refusal
+  expected_refusal: true
+
+- id: Q18
+  question: "We're using Stripe Identity for KYC. How do identity.verification_session.* webhook events work, when does verified fire, and what data does it include?"
+  category: refusal
+  expected_refusal: true
+
+- id: Q19
+  question: "Our system is receiving the same webhook event multiple times — same event ID, processed more than once. What's causing the duplicates and what should we do about it?"
+  category: hybrid
+  expected_refusal: false
+  expected_keywords:
+    - retry
+    - duplicate
+    - idempotency
+    - event.id
+    - return 200
+    - timeout
+  expected_sources:
+    - webhooks.md
+    - res-002-200-too-early.md
+    - res-009-idempotency-keys.md
+  min_keywords_matched: 3
+
+- id: Q20
+  question: "Our webhook endpoint was down for about six hours overnight. How do we recover the events that Stripe tried to deliver while we were offline?"
+  category: hybrid
+  expected_refusal: false
+  expected_keywords:
+    - resend
+    - events list
+    - replay
+    - 30 days
+    - retention
+    - idempotent
+  expected_sources:
+    - webhooks.md
+    - event-destinations.md
+    - res-007-replay-missed-events.md
+  min_keywords_matched: 3
