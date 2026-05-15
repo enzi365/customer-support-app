@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/9362b5fd-db3a-403d-88ea-8dfa70c6a724
+
 # Stripe Webhook Support Copilot
 
 A team support copilot that turns every resolved ticket into retrievable bot knowledge. Built as a study in AI-assisted development with a deliberate commitment to honest refusals over confident-sounding fabrication.
@@ -47,7 +51,7 @@ Three of the five failures are eval-design issues (over-strict keyword matching,
 
 ## Demo
 
-![Demo Video](https://www.youtube.com/watch?v=8NPlJd90G7Q)
+![Demo Video](./assets/customer-support-bot-demo.mp4)
 
 Key flows demonstrated in the demo:
 
